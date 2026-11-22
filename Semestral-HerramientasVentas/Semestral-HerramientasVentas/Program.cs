@@ -6,7 +6,7 @@ using Microsoft.OpenApi;   // si usas Swashbuckle 6.6.2, cambia a: Microsoft.Ope
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<IHerramientaRepository, HerramientaRepository>();
+builder.Services.AddSingleton<IHerramientaRepository, SqlHerramientaRepository>();
 builder.Services.AddSingleton<IHerramientaService, HerramientaService>();
 builder.Services.AddSingleton<HerramientaEventosLogger>();
 builder.Services.AddControllers();

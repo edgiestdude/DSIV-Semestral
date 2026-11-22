@@ -12,6 +12,8 @@ public class HerramientasController : ControllerBase
 {
     private readonly IHerramientaService _servicio;
 
+    public HerramientasController(IHerramientaService servicio) => _servicio = servicio;
+
 
     /// <summary>GET: lista herramientas (filtros opcionales por nombre y marca).</summary>
     [HttpGet]

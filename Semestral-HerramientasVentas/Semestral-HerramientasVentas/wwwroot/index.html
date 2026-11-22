@@ -1,0 +1,34 @@
+﻿// URL de la API. Vacío de dominio = mismo servidor que sirve el HTML
+const API = "/api/herramientas";
+// Si abres el HTML desde otro lugar: const API = "https://localhost:7001/api/herramientas";
+
+// Función única que hace todas las llamadas
+async function api(url, opciones) {
+  const r = await fetch(url, opciones);
+  if (r.status === 204) return null;               // DELETE no devuelve cuerpo
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || `Error ${r.status}`);
+  return data;
+}
+
+// GET (dropdowns)
+await api(API + "/nombres");
+await api(`${API}/marcas?nombre=${encodeURIComponent(herramienta)}`);
+await api(`${API}?nombre=${encodeURIComponent(herramienta)}&marca=${encodeURIComponent(marca)}`);
+
+// POST
+await api(API, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ nombre, marca, tipo, precio })
+});
+
+// PUT
+await api(`${API}/${id}`, {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ nombre, marca, tipo, precio })
+});
+
+// DELETE
+await api(`${API}/${id}`, { method: "DELETE" });

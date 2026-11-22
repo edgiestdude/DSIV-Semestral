@@ -1,0 +1,14 @@
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\Semestral-HerramientasVentas.csproj.AssemblyReference.cache
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\HotReload\browser-tools-key.public.json
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\HotReload\browser-tools-key.private.json
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\rpswa.dswa.cache.json
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\Semestral-HerramientasVentas.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\Semestral-HerramientasVentas.AssemblyInfoInputs.cache
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\Semestral-HerramientasVentas.AssemblyInfo.cs
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\Semestral-HerramientasVentas.csproj.CoreCompileInputs.cache
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\Semestral-HerramientasVentas.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\Semestral-HerramientasVentas.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\Semestral-HerramientasVentas\obj\Debug\net11.0\Semestral-HerramientasVentas.sourcelink.json

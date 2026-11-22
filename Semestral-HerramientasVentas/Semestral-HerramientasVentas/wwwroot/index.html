@@ -1,34 +1,289 @@
-﻿// URL de la API. Vacío de dominio = mismo servidor que sirve el HTML
-const API = "/api/herramientas";
-// Si abres el HTML desde otro lugar: const API = "https://localhost:7001/api/herramientas";
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventas de Herramientas</title>
+<style>
+  :root { --azul:#1f4e79; --gris:#f3f5f8; --borde:#d5dbe3; --rojo:#c0392b; --verde:#1e8449; }
+  * { box-sizing: border-box; }
+  body { font-family: Segoe UI, Arial, sans-serif; background: var(--gris); margin: 0; color:#222; }
+  header { background: var(--azul); color:#fff; padding: 16px 24px; }
+  header h1 { margin:0; font-size: 1.4rem; }
+  main { max-width: 980px; margin: 24px auto; padding: 0 16px; display: grid; gap: 24px; }
+  section { background:#fff; border:1px solid var(--borde); border-radius: 8px; padding: 20px; }
+  h2 { margin-top:0; color: var(--azul); font-size:1.15rem; }
+  label { display:block; font-weight:600; margin: 10px 0 4px; font-size:.9rem; }
+  select, input { width:100%; padding:9px 10px; border:1px solid var(--borde); border-radius:6px; font-size:1rem; }
+  .fila { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; }
+  button { padding: 9px 16px; border:0; border-radius:6px; cursor:pointer; font-size:.95rem; background: var(--azul); color:#fff; }
+  button.sec { background:#6c7a89; } button.del { background: var(--rojo); } button.edit { background:#d68910; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  table { width:100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom:1px solid var(--borde); }
+  th { background: var(--gris); }
+  tr.sel { background:#e8f1fa; }
+  tbody tr.clic { cursor:pointer; } tbody tr.clic:hover { background:#f0f6fc; }
+  .resultado { margin-top:14px; padding:14px; border-radius:8px; background:#e9f7ef; border:1px solid #a9dfbf; }
+  .resultado strong { color: var(--verde); }
+  .precio { font-weight:700; }
+  #msg { padding:10px 14px; border-radius:6px; display:none; margin-bottom:10px; }
+  #msg.ok { display:block; background:#e9f7ef; color:var(--verde); border:1px solid #a9dfbf; }
+  #msg.error { display:block; background:#fdedec; color:var(--rojo); border:1px solid #f1948a; }
+  .acciones { display:flex; gap:8px; margin-top:14px; }
+  td .acciones { margin:0; }
+  small.err { color: var(--rojo); display:block; min-height: 1em; }
+</style>
+</head>
+<body>
+<header><h1>🔧 Sistema de Ventas de Herramientas</h1></header>
 
-// Función única que hace todas las llamadas
-async function api(url, opciones) {
-  const r = await fetch(url, opciones);
-  if (r.status === 204) return null;               // DELETE no devuelve cuerpo
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || `Error ${r.status}`);
-  return data;
+<main>
+  <div id="msg"></div>
+
+  <!-- ===================== CONSULTA / VENTA ===================== -->
+  <section>
+    <h2>Seleccionar herramienta</h2>
+    <div class="fila">
+      <div>
+        <label for="selHerramienta">Herramienta</label>
+        <select id="selHerramienta"><option value="">-- Seleccione --</option></select>
+      </div>
+      <div>
+        <label for="selMarca">Marca</label>
+        <select id="selMarca" disabled><option value="">-- Seleccione --</option></select>
+      </div>
+    </div>
+
+    <table id="tablaTipos" hidden>
+      <thead><tr><th>Tipo</th><th>Precio</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="resultado" class="resultado" hidden>
+      <div><strong>Herramienta:</strong> <span id="rHerramienta"></span></div>
+      <div><strong>Marca:</strong> <span id="rMarca"></span></div>
+      <div><strong>Tipo:</strong> <span id="rTipo"></span></div>
+      <div><strong>Precio:</strong> <span id="rPrecio" class="precio"></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== MANTENIMIENTO (POST / PUT / DELETE) ===================== -->
+  <section>
+    <h2>Administrar herramientas</h2>
+    <form id="form" novalidate>
+      <input type="hidden" id="fId">
+      <div class="fila">
+        <div><label for="fNombre">Herramienta</label><input id="fNombre" maxlength="50"><small class="err" id="eNombre"></small></div>
+        <div><label for="fMarca">Marca</label><input id="fMarca" maxlength="50"><small class="err" id="eMarca"></small></div>
+        <div><label for="fTipo">Tipo</label><input id="fTipo" maxlength="50"><small class="err" id="eTipo"></small></div>
+        <div><label for="fPrecio">Precio ($)</label><input id="fPrecio" type="number" step="0.01" min="0.01"><small class="err" id="ePrecio"></small></div>
+      </div>
+      <div class="acciones">
+        <button type="submit" id="btnGuardar">Agregar (POST)</button>
+        <button type="button" class="sec" id="btnCancelar" hidden>Cancelar edición</button>
+      </div>
+    </form>
+
+    <table>
+      <thead><tr><th>Id</th><th>Herramienta</th><th>Marca</th><th>Tipo</th><th>Precio</th><th></th></tr></thead>
+      <tbody id="tbodyAdmin"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+/* Si abres este HTML desde otro origen (ej. archivo local), pon aquí la URL de la API,
+   por ejemplo: "https://localhost:7001/api/herramientas" */
+const API = "/api/herramientas";
+
+const $ = id => document.getElementById(id);
+const fmt = n => new Intl.NumberFormat("es-PA", { style:"currency", currency:"USD" }).format(n);
+
+/* ---------- Utilidades ---------- */
+function mostrar(texto, tipo = "ok") {
+  const m = $("msg");
+  m.textContent = texto;
+  m.className = tipo;
+  clearTimeout(mostrar.t);
+  mostrar.t = setTimeout(() => (m.className = ""), 5000);
 }
 
-// GET (dropdowns)
-await api(API + "/nombres");
-await api(`${API}/marcas?nombre=${encodeURIComponent(herramienta)}`);
-await api(`${API}?nombre=${encodeURIComponent(herramienta)}&marca=${encodeURIComponent(marca)}`);
+async function api(url, opciones) {
+  try {
+    const r = await fetch(url, opciones);
+    if (r.status === 204) return null;
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      // Errores de validación de ASP.NET (400) o del middleware ({ error })
+      const msg = data.error
+        || (data.errors ? Object.values(data.errors).flat().join(" ") : null)
+        || `Error ${r.status}`;
+      throw new Error(msg);
+    }
+    return data;
+  } catch (e) {
+    if (e instanceof TypeError) throw new Error("No se pudo conectar con el servidor.");
+    throw e;
+  }
+}
 
-// POST
-await api(API, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ nombre, marca, tipo, precio })
+function celda(tr, texto, clase) {
+  const td = document.createElement("td");
+  td.textContent = texto;               // textContent evita inyección de HTML
+  if (clase) td.className = clase;
+  tr.appendChild(td);
+  return td;
+}
+
+/* ---------- EVENTOS: dropdowns en cascada ---------- */
+async function cargarHerramientas() {
+  const nombres = await api(API + "/nombres");
+  const sel = $("selHerramienta");
+  sel.length = 1;
+  nombres.forEach(n => sel.add(new Option(n, n)));
+}
+
+$("selHerramienta").addEventListener("change", async e => {
+  const selMarca = $("selMarca");
+  selMarca.length = 1;
+  limpiarResultado();
+  $("tablaTipos").hidden = true;
+  if (!e.target.value) { selMarca.disabled = true; return; }
+  try {
+    const marcas = await api(`${API}/marcas?nombre=${encodeURIComponent(e.target.value)}`);
+    marcas.forEach(m => selMarca.add(new Option(m, m)));
+    selMarca.disabled = false;
+  } catch (err) { mostrar(err.message, "error"); }
 });
 
-// PUT
-await api(`${API}/${id}`, {
-  method: "PUT",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ nombre, marca, tipo, precio })
+$("selMarca").addEventListener("change", async e => {
+  limpiarResultado();
+  const tabla = $("tablaTipos");
+  if (!e.target.value) { tabla.hidden = true; return; }
+  try {
+    const lista = await api(`${API}?nombre=${encodeURIComponent($("selHerramienta").value)}&marca=${encodeURIComponent(e.target.value)}`);
+    const tbody = tabla.querySelector("tbody");
+    tbody.replaceChildren();
+    lista.forEach(h => {
+      const tr = document.createElement("tr");
+      tr.className = "clic";
+      celda(tr, h.tipo);
+      celda(tr, fmt(h.precio), "precio");
+      tr.addEventListener("click", () => elegirTipo(tr, h));
+      tbody.appendChild(tr);
+    });
+    tabla.hidden = false;
+  } catch (err) { mostrar(err.message, "error"); }
 });
 
-// DELETE
-await api(`${API}/${id}`, { method: "DELETE" });
+function elegirTipo(tr, h) {
+  document.querySelectorAll("#tablaTipos tr.sel").forEach(x => x.classList.remove("sel"));
+  tr.classList.add("sel");
+  $("rHerramienta").textContent = h.nombre;
+  $("rMarca").textContent = h.marca;
+  $("rTipo").textContent = h.tipo;
+  $("rPrecio").textContent = fmt(h.precio);
+  $("resultado").hidden = false;
+}
+
+function limpiarResultado() { $("resultado").hidden = true; }
+
+/* ---------- GET: tabla de administración ---------- */
+async function cargarAdmin() {
+  const lista = await api(API);
+  const tbody = $("tbodyAdmin");
+  tbody.replaceChildren();
+  lista.forEach(h => {
+    const tr = document.createElement("tr");
+    celda(tr, h.id); celda(tr, h.nombre); celda(tr, h.marca); celda(tr, h.tipo); celda(tr, fmt(h.precio), "precio");
+    const td = document.createElement("td");
+    const div = document.createElement("div"); div.className = "acciones";
+    const be = document.createElement("button"); be.textContent = "Editar"; be.className = "edit";
+    be.addEventListener("click", () => editar(h));
+    const bd = document.createElement("button"); bd.textContent = "Eliminar"; bd.className = "del";
+    bd.addEventListener("click", () => eliminar(h));
+    div.append(be, bd); td.appendChild(div); tr.appendChild(td);
+    tbody.appendChild(tr);
+  });
+}
+
+/* ---------- Validación en el cliente ---------- */
+function validar() {
+  let ok = true;
+  const reglas = [
+    ["fNombre", "eNombre", v => v.length >= 2 && v.length <= 50, "Debe tener entre 2 y 50 caracteres."],
+    ["fMarca",  "eMarca",  v => v.length >= 2 && v.length <= 50, "Debe tener entre 2 y 50 caracteres."],
+    ["fTipo",   "eTipo",   v => v.length >= 2 && v.length <= 50, "Debe tener entre 2 y 50 caracteres."],
+    ["fPrecio", "ePrecio", v => v !== "" && Number(v) > 0 && Number(v) <= 1000000, "Ingrese un precio mayor que 0."],
+  ];
+  reglas.forEach(([campo, err, test, msg]) => {
+    const valor = $(campo).value.trim();
+    $(err).textContent = test(valor) ? "" : msg;
+    if (!test(valor)) ok = false;
+  });
+  return ok;
+}
+
+/* ---------- POST / PUT ---------- */
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!validar()) return;
+  const id = $("fId").value;
+  const cuerpo = {
+    nombre: $("fNombre").value.trim(),
+    marca:  $("fMarca").value.trim(),
+    tipo:   $("fTipo").value.trim(),
+    precio: parseFloat($("fPrecio").value)
+  };
+  try {
+    await api(id ? `${API}/${id}` : API, {
+      method: id ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cuerpo)
+    });
+    mostrar(id ? "Herramienta actualizada." : "Herramienta agregada.");
+    cancelarEdicion();
+    await refrescar();
+  } catch (err) { mostrar(err.message, "error"); }
+});
+
+function editar(h) {
+  $("fId").value = h.id;
+  $("fNombre").value = h.nombre; $("fMarca").value = h.marca;
+  $("fTipo").value = h.tipo;     $("fPrecio").value = h.precio;
+  $("btnGuardar").textContent = "Guardar cambios (PUT)";
+  $("btnCancelar").hidden = false;
+  window.scrollTo({ top: $("form").offsetTop - 80, behavior: "smooth" });
+}
+
+function cancelarEdicion() {
+  $("form").reset();
+  $("fId").value = "";
+  ["eNombre","eMarca","eTipo","ePrecio"].forEach(i => $(i).textContent = "");
+  $("btnGuardar").textContent = "Agregar (POST)";
+  $("btnCancelar").hidden = true;
+}
+$("btnCancelar").addEventListener("click", cancelarEdicion);
+
+/* ---------- DELETE ---------- */
+async function eliminar(h) {
+  if (!confirm(`¿Eliminar ${h.nombre} ${h.marca} (${h.tipo})?`)) return;
+  try {
+    await api(`${API}/${h.id}`, { method: "DELETE" });
+    mostrar("Herramienta eliminada.");
+    await refrescar();
+  } catch (err) { mostrar(err.message, "error"); }
+}
+
+/* ---------- Refrescar todo ---------- */
+async function refrescar() {
+  await Promise.all([cargarHerramientas(), cargarAdmin()]);
+  $("selMarca").length = 1; $("selMarca").disabled = true;
+  $("tablaTipos").hidden = true; limpiarResultado();
+}
+
+refrescar().catch(err => mostrar(err.message, "error"));
+</script>
+</body>
+</html>

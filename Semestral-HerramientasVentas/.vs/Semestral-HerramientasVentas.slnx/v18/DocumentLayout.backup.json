@@ -3,16 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B6174593-FE18-2FF9-E499-AAFF2640EAC5}|Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\semestral-herramientasventas\\controllers\\herramientascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6174593-FE18-2FF9-E499-AAFF2640EAC5}|Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj|solutionrelative:semestral-herramientasventas\\controllers\\herramientascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B6174593-FE18-2FF9-E499-AAFF2640EAC5}|Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\semestral-herramientasventas\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B6174593-FE18-2FF9-E499-AAFF2640EAC5}|Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj|solutionrelative:semestral-herramientasventas\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{B6174593-FE18-2FF9-E499-AAFF2640EAC5}|Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\semestral-herramientasventas\\controllers\\herramientascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6174593-FE18-2FF9-E499-AAFF2640EAC5}|Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj|solutionrelative:semestral-herramientasventas\\controllers\\herramientascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B6174593-FE18-2FF9-E499-AAFF2640EAC5}|Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\semestral-herramientasventas\\semestral-herramientasventas.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{B6174593-FE18-2FF9-E499-AAFF2640EAC5}|Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj|solutionrelative:semestral-herramientasventas\\semestral-herramientasventas.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas\\Services\\HerramientaService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Semestral-HerramientasVentas\\Services\\HerramientaService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,17 +26,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "HerramientasController.cs",
               "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas\\Controllers\\HerramientasController.cs",
               "RelativeDocumentMoniker": "Semestral-HerramientasVentas\\Controllers\\HerramientasController.cs",
               "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas\\Controllers\\HerramientasController.cs",
               "RelativeToolTip": "Semestral-HerramientasVentas\\Controllers\\HerramientasController.cs",
-              "ViewState": "AgIAACUAAAAAAAAAAAAcwAkAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAACUAAAAAAAAAAAAcwDsAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-22T21:36:43.693Z",
               "EditorCaption": "",
@@ -46,23 +50,39 @@
               "RelativeDocumentMoniker": "Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj",
               "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj",
               "RelativeToolTip": "Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-11-22T21:32:31.038Z",
+              "EditorCaption": "",
               "OwnerCaption": "Semestral-HerramientasVentas"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas\\Program.cs",
               "RelativeDocumentMoniker": "Semestral-HerramientasVentas\\Program.cs",
               "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas\\Program.cs",
               "RelativeToolTip": "Semestral-HerramientasVentas\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-22T21:27:14.558Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HerramientaService.cs",
+              "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas\\Services\\HerramientaService.cs",
+              "RelativeDocumentMoniker": "Semestral-HerramientasVentas\\Services\\HerramientaService.cs",
+              "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas\\Services\\HerramientaService.cs",
+              "RelativeToolTip": "Semestral-HerramientasVentas\\Services\\HerramientaService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAcwBUAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T21:47:44.943Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
             }
           ]
         }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Semestral-HerramientasVentas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4d1032a4c94c16afe45fd74b05761480a15402e1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+62f04c3c3b838164dd17393e354c3dcebf056484")]
 [assembly: System.Reflection.AssemblyProductAttribute("Semestral-HerramientasVentas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Semestral-HerramientasVentas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

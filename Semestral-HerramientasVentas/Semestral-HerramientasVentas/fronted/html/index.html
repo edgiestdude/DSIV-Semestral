@@ -20,7 +20,6 @@
         <li><a href="index.html" class="nav-link active"><span class="icon"></span>Inicio</a></li>
         <li><a href="nueva-orden.html" class="nav-link"><span class="icon"></span>Nueva Orden</a></li>
         <li><a href="inventario.html" class="nav-link"><span class="icon"></span>Inventario</a></li>
-        <li><a href="inventario-completo.html" class="nav-link"><span class="icon"></span>Lista Completa de Inventario</a></li>
         <li><a href="historial.html" class="nav-link"><span class="icon"></span>Historial</a></li>
 
       </ul>
@@ -61,30 +60,24 @@
             <div class="kpi-info">
               <div class="label">Órdenes Activas</div>
               <div class="value" id="kpi-activas">0</div>
-              <div class="trend neutral" id="kpi-activas-trend">Sin cambios</div>
+
             </div>
           </div>
           <div class="kpi-card">
             <div class="kpi-info">
               <div class="label">Listas para Entregar</div>
               <div class="value" id="kpi-listas">0</div>
-              <div class="trend neutral" id="kpi-listas-trend">Sin cambios</div>
+
             </div>
           </div>
           <div class="kpi-card">
             <div class="kpi-info">
               <div class="label">Ingresos del Mes</div>
               <div class="value" id="kpi-ingresos">$0</div>
-              <div class="trend up" id="kpi-ingresos-trend">+0% vs mes anterior</div>
+
             </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-info">
-              <div class="label">Repuestos Bajos de Stock</div>
-              <div class="value" id="kpi-stock">0</div>
-              <div class="trend down" id="kpi-stock-trend">Atención requerida</div>
-            </div>
-          </div>
+
         </div>
 
         <!-- Contenido Inicio -->
@@ -119,6 +112,7 @@
     </main>
   </div>
 
+  <script src="../js/api.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/inicio.js"></script>
 </body>

@@ -1,50 +1,58 @@
-/* ============================================================
-   Reparación de Herramientas — Página: Inicio (JS)
-   Archivo: inicio.js
-   ============================================================ */
+// Carga los datos del servidor al abrir el dashboard.
+async function initInicio() {
+    const ordenes = await apiRequest('ordenes');
+    actualizarIndicadores(ordenes);
+    mostrarOrdenesRecientes(ordenes);
+    renderNoticias();
+}
 
-function initInicio() {
-  const ordenes = leerLocal('rh_ordenes');
-  const repuestos = leerLocal('rh_repuestos');
+function contarActivas(ordenes) {
+    return ordenes.filter(o => o.estado !== 'Entregado' && o.estado !== 'Cancelado').length;
+}
 
-  const ahora = new Date();
-  const mesInicio = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
+function contarListas(ordenes) {
+    return ordenes.filter(o => o.estado === 'Listo').length;
+}
 
-  const activas = ordenes.filter(o => !['Entregado', 'Cancelado'].includes(o.estado)).length;
-  const listas = ordenes.filter(o => o.estado === 'Listo').length;
-  const ingresos = ordenes
-    .filter(o => o.estado === 'Entregado')
-    .reduce((s, o) => s + (parseFloat(o.total) || 0), 0);
-  const stockBajo = repuestos.filter(r => r.stock <= r.stockMinimo).length;
+function calcularIngresosMes(ordenes) {
+    const ahora = new Date();
+    const inicio = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
+    const fin = new Date(ahora.getFullYear(), ahora.getMonth() + 1, 1);
+    let ingresos = 0;
 
-  document.getElementById('kpi-activas').textContent = activas;
-  document.getElementById('kpi-listas').textContent = listas;
-  document.getElementById('kpi-ingresos').textContent = fmtMoney(ingresos);
-  document.getElementById('kpi-stock').textContent = stockBajo;
+    for (const orden of ordenes) {
+        const fecha = new Date(orden.fechaEntrega);
+        if (orden.estado === 'Entregado' && fecha >= inicio && fecha < fin) {
+            ingresos += orden.total;
+        }
+    }
+    return ingresos;
+}
 
-  const tbody = document.getElementById('tblDashboard');
-  if (tbody) {
-    tbody.innerHTML = '';
+function actualizarIndicadores(ordenes) {
+    document.getElementById('kpi-activas').textContent = contarActivas(ordenes);
+    document.getElementById('kpi-listas').textContent = contarListas(ordenes);
+    document.getElementById('kpi-ingresos').textContent = fmtMoney(calcularIngresosMes(ordenes));
+}
+
+function mostrarOrdenesRecientes(ordenes) {
+    const tbody = document.getElementById('tblDashboard');
+    tbody.textContent = '';
     const recientes = [...ordenes]
-      .sort((a, b) => new Date(b.fechaIngreso) - new Date(a.fechaIngreso))
-      .slice(0, 5);
-    recientes.forEach(o => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td><strong>${o.numeroOrden}</strong></td>
-        <td>${o.cliente}</td>
-        <td>${o.equipo}</td>
-        <td>${fmtMoney(o.total)}</td>
-        <td>${fmtFecha(o.fechaIngreso)}</td>
-        <td><button type="button" class="btn btn-sm btn-primary" onclick="location.href='actualizacion.html?orden=${encodeURIComponent(o.id)}'">Actualizar</button></td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
+        .sort((a, b) => new Date(b.fechaIngreso) - new Date(a.fechaIngreso))
+        .slice(0, 5);
 
-  renderNoticias();
+    for (const orden of recientes) {
+        const tr = fila(tbody, [orden.numeroOrden, orden.cliente,
+            `${orden.marca} ${orden.modelo}`, fmtMoney(orden.total), fmtFecha(orden.fechaIngreso)]);
+        const enlace = document.createElement('a');
+        enlace.className = 'btn btn-sm btn-primary';
+        enlace.textContent = 'Actualizar';
+        enlace.href = 'actualizacion.html?orden=' + encodeURIComponent(orden.id);
+        tr.insertCell().append(enlace);
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initInicio();
+    initInicio().catch(mostrarError);
 });

@@ -20,7 +20,6 @@
         <li><a href="index.html" class="nav-link"><span class="icon"></span>Inicio</a></li>
         <li><a href="nueva-orden.html" class="nav-link"><span class="icon"></span>Nueva Orden</a></li>
         <li><a href="inventario.html" class="nav-link active"><span class="icon"></span>Inventario</a></li>
-        <li><a href="inventario-completo.html" class="nav-link"><span class="icon"></span>Lista Completa de Inventario</a></li>
         <li><a href="historial.html" class="nav-link"><span class="icon"></span>Historial</a></li>
       </ul>
       <div class="sidebar-footer">v1.0.0 · Sistema Interno</div>
@@ -48,40 +47,11 @@
         <div class="page-header">
           <div>
             <h1>Inventario y Órdenes de Trabajo</h1>
-            <div class="page-sub">Control de repuestos, stock mínimo y órdenes activas</div>
+            <div class="page-sub">Clientes, máquinas, alquileres y órdenes</div>
           </div>
         </div>
 
-        <!-- TABLA 1: Repuestos Disponibles -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title"><span class="chip"></span>Repuestos Disponibles</div>
-            <button class="btn btn-sm btn-primary" onclick="location.href='inventario-completo.html'">Ver todo el inventario</button>
-          </div>
-          <div class="filter-bar">
-            <label for="filtroMarca">Filtrar por marca:</label>
-            <select id="filtroMarca">
-              <option value="">Todas las marcas</option>
-            </select>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Código</th>
-                  <th>Nombre</th>
-                  <th>Marca</th>
-                  <th>Precio Costo</th>
-                  <th>Precio Venta</th>
-                  <th>Stock</th>
-                  <th>Mínimo</th>
-                </tr>
-              </thead>
-              <tbody id="tblDisponibles"></tbody>
-            </table>
-          </div>
-        </div>
-
+        <div class="card"><div class="card-header">Órdenes de trabajo</div><div class="table-wrap"><table><thead><tr><th>Orden</th><th>Cliente</th><th>Estado</th><th>Total</th><th>Acción</th></tr></thead><tbody id="tblOrdenes"></tbody></table></div></div>
         <!-- TABLA 2: Clientes -->
         <div class="card">
           <div class="card-header">
@@ -177,6 +147,7 @@
     </main>
   </div>
 
+  <script src="../js/api.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/inventario.js"></script>
 </body>

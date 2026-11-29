@@ -19,7 +19,6 @@
         <li><a href="index.html" class="nav-link"><span class="icon"></span>Inicio</a></li>
         <li><a href="nueva-orden.html" class="nav-link active"><span class="icon"></span>Nueva Orden</a></li>
         <li><a href="inventario.html" class="nav-link"><span class="icon"></span>Inventario</a></li>
-        <li><a href="inventario-completo.html" class="nav-link"><span class="icon"></span>Lista Completa de Inventario</a></li>
         <li><a href="historial.html" class="nav-link"><span class="icon"></span>Historial</a></li>
       </ul>
       <div class="sidebar-footer">v1.0.0 · Sistema Interno</div>
@@ -55,8 +54,9 @@
           <div class="card-header">
             <div class="card-title"><span class="chip"></span>Formulario de Recepción</div>
           </div>
-          <form id="formNuevaOrden" novalidate>
+          <form id="formNuevaOrden" >
             <div class="form-grid">
+<div class="form-group"><label>Equipo existente (opcional)</label><select id="nuevaEquipo"></select></div>
               <div class="form-group">
                 <label>Cliente <span style="color:var(--danger)">*</span></label>
                 <select id="nuevaCliente" required></select>
@@ -69,12 +69,12 @@
               </div>
               <div class="form-group">
                 <label>Modelo <span style="color:var(--danger)">*</span></label>
-                <input type="text" id="nuevaModelo" required placeholder="Ej. GWS 18V-LI">
+                <input type="text" id="nuevaModelo" maxlength="100" required placeholder="Ej. GWS 18V-LI">
                 <span class="error-msg" id="err-nuevaModelo"></span>
               </div>
               <div class="form-group">
                 <label>Serie</label>
-                <input type="text" id="nuevaSerie" placeholder="Opcional">
+                <input type="text" id="nuevaSerie" maxlength="100" placeholder="Opcional">
               </div>
               <div class="form-group" style="grid-column:1/-1">
                 <label>Tipo de Herramienta</label>
@@ -104,15 +104,12 @@
               </div>
               <div class="form-group" style="grid-column:1/-1">
                 <label>Fallas Reportadas por el Cliente <span style="color:var(--danger)">*</span></label>
-                <textarea id="nuevaFallas" required rows="3" placeholder="Describa lo que reporta el cliente..."></textarea>
+                <textarea id="nuevaFallas" maxlength="2000" required rows="3" placeholder="Describa lo que reporta el cliente..."></textarea>
                 <span class="error-msg" id="err-nuevaFallas"></span>
               </div>
-              <div class="form-group" style="grid-column:1/-1">
-                <label>Fotos de Recepción</label>
-                <input type="file" id="nuevaFotos" multiple accept="image/*" class="file-input">
-                <div class="file-hint">Formatos aceptados: JPG, PNG.</div>
-              </div>
+
             </div>
+            <div class="form-group"><label>Notas de recepción</label><textarea id="nuevaNotasRecepcion" maxlength="2000"></textarea></div>
             <div style="margin-top:1rem;display:flex;gap:.5rem;justify-content:flex-end">
               <button type="button" class="btn btn-outline" onclick="location.href='inventario.html'">Cancelar</button>
               <button type="submit" class="btn btn-primary">Guardar Orden</button>
@@ -123,6 +120,7 @@
     </main>
   </div>
 
+  <script src="../js/api.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/nueva-orden.js"></script>
 </body>

@@ -52,13 +52,13 @@ const NOTICIAS = [
     fecha: '27 Nov 2026',
     categoria: 'Actualización',
     titulo: 'Nuevo sistema de órdenes',
-    resumen: 'Se ha implementado el registro de repuestos consumidos y cálculo automático de totales.'
+    resumen: 'Registro y actualización de órdenes de trabajo.'
   },
   {
     fecha: '25 Nov 2026',
     categoria: 'Inventario',
-    titulo: 'Control de stock mínimo',
-    resumen: 'Ahora se puede filtrar el inventario por marca y ver repuestos críticos.'
+    titulo: 'Consulta de inventario',
+    resumen: 'Consulta de clientes, máquinas y alquileres.'
   },
   {
     fecha: '20 Nov 2026',

@@ -9,6 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<IHerramientaRepository, HerramientaRepository>();
 builder.Services.AddSingleton<IHerramientaService, HerramientaService>();
 builder.Services.AddSingleton<HerramientaEventosLogger>();
+builder.Services.AddSingleton<IReparacionRepository, ReparacionRepository>();
+builder.Services.AddSingleton<IReparacionService, ReparacionService>();
 builder.Services.AddControllers();
 
 // CORS: permite que el HTML llame a la API aunque esté en otro origen
@@ -48,6 +50,7 @@ app.UseSwaggerUI(c =>
 app.UseCors("Todo");        // CORS
 app.UseDefaultFiles();      // HTML: usa wwwroot/index.html como página de inicio
 app.UseStaticFiles();       // HTML: permite servir archivos de wwwroot
+app.UseStaticFiles(new StaticFileOptions { FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "fronted")), RequestPath = "/reparacion" });
 app.MapControllers();
 
 app.Run();

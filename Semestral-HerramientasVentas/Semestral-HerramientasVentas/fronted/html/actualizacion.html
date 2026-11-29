@@ -19,7 +19,6 @@
         <li><a href="index.html" class="nav-link"><span class="icon"></span>Inicio</a></li>
         <li><a href="nueva-orden.html" class="nav-link"><span class="icon"></span>Nueva Orden</a></li>
         <li><a href="inventario.html" class="nav-link"><span class="icon"></span>Inventario</a></li>
-        <li><a href="inventario-completo.html" class="nav-link"><span class="icon"></span>Lista Completa de Inventario</a></li>
         <li><a href="historial.html" class="nav-link"><span class="icon"></span>Historial</a></li>
 
       </ul>
@@ -48,11 +47,11 @@
         <div class="page-header">
           <div>
             <h1>Actualización de Trabajo</h1>
-            <div class="page-sub">Diagnóstico, repuestos y mano de obra del técnico</div>
+            <div class="page-sub">Diagnóstico, estado y mano de obra del técnico</div>
           </div>
         </div>
 
-        <form id="formActualizacion" novalidate>
+        <form id="formActualizacion" >
           <div class="form-grid">
             <div class="form-group" style="grid-column:span 2">
               <label>Seleccionar Orden de Trabajo <span style="color:var(--danger)">*</span></label>
@@ -63,70 +62,22 @@
             </div>
             <div class="form-group" style="grid-column:span 2">
               <label>Diagnóstico del Técnico</label>
-              <textarea id="updDiagnostico" rows="3" placeholder="Describa el fallo encontrado y solución propuesta..."></textarea>
+              <textarea id="updDiagnostico" maxlength="2000" rows="3" placeholder="Describa el fallo encontrado y solución propuesta..."></textarea>
             </div>
             <div class="form-group" style="grid-column:span 2">
               <label>Trabajos Realizados</label>
-              <textarea id="updTrabajos" rows="3" placeholder="Describa las labores realizadas..."></textarea>
+              <textarea id="updTrabajos" maxlength="2000" rows="3" placeholder="Describa las labores realizadas..."></textarea>
             </div>
             <div class="form-group">
               <label>Costo de Mano de Obra <span style="color:var(--danger)">*</span></label>
-              <input type="number" id="updManoObra" min="0" step="0.01" value="0">
+              <input type="number" id="updManoObra" required max="1000000" min="0" step="0.01" value="0">
               <span class="error-msg" id="err-updManoObra"></span>
             </div>
           </div>
 
           <div class="card" style="margin-top:1.5rem">
-            <div class="card-header"><div class="card-title">Repuestos Consumidos</div></div>
-            <div class="table-wrap" style="max-height:340px;overflow:auto">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Repuesto</th>
-                    <th>Código</th>
-                    <th>Precio Unitario</th>
-                    <th>Cantidad</th>
-                    <th>Subtotal</th>
-                  </tr>
-                </thead>
-                <tbody id="tblPartes"></tbody>
-              </table>
-            </div>
-            <div class="form-grid" style="margin-top:1rem">
-              <div class="form-group">
-                <label>Repuesto <span style="color:var(--danger)">*</span></label>
-                <select id="parteRepuesto" required style="width:100%"></select>
-                <span class="error-msg" id="err-parteRepuesto"></span>
-              </div>
-              <div class="form-group">
-                <label>Cantidad <span style="color:var(--danger)">*</span></label>
-                <input type="number" id="parteCantidad" min="1" value="1" style="width:100%">
-                <span class="error-msg" id="err-parteCantidad"></span>
-              </div>
-              <div class="form-group" style="display:flex;align-items:end;gap:.5rem">
-                <button type="button" class="btn btn-primary" id="agregarParteBtn">Agregar</button>
-              </div>
-            </div>
-            <div class="kpi-grid" style="margin-top:1rem">
-              <div class="kpi-card">
-                <div class="kpi-info">
-                  <div class="label">Subtotal Repuestos</div>
-                  <div class="value" id="sumPartes">$0</div>
-                </div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-info">
-                  <div class="label">Costo Mano de Obra</div>
-                  <div class="value" id="sumManoObra">$0</div>
-                </div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-info">
-                  <div class="label">TOTAL ORDEN</div>
-                  <div class="value" style="color:var(--accent)" id="totalOrden">$0</div>
-                </div>
-              </div>
-            </div>
+            <label>Estado <select id="updEstado" required><option>Pendiente</option><option>En Diagnóstico</option><option>En Reparación</option><option>Listo</option><option>Entregado</option><option>Cancelado</option></select></label>
+            <p>Total: <strong id="totalOrden">$0</strong></p>
             <div style="margin-top:1rem;display:flex;gap:.5rem;justify-content:flex-end">
               <button type="button" class="btn btn-outline" onclick="location.href='inventario.html'">Cancelar</button>
               <button type="submit" class="btn btn-primary">Guardar Actualización</button>
@@ -137,6 +88,7 @@
     </main>
   </div>
 
+  <script src="../js/api.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/actualizacion.js"></script>
 </body>

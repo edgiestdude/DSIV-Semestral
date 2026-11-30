@@ -1,5 +1,51 @@
 [
   {
+    "ContainingType": "Program\u002B\u003C\u003Ec",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_3",
+    "RelativePath": "",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Alquileres",
+    "RelativePath": "api/alquileres",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Clientes",
+    "RelativePath": "api/clientes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Equipos",
+    "RelativePath": "api/equipos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "HerramientasVentas.Controllers.HerramientasController",
     "Method": "Get",
     "RelativePath": "api/Herramientas",
@@ -217,5 +263,98 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Historial",
+    "RelativePath": "api/historial",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Maquinas",
+    "RelativePath": "api/maquinas",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Marcas",
+    "RelativePath": "api/marcas",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Ordenes",
+    "RelativePath": "api/ordenes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Crear",
+    "RelativePath": "api/ordenes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "HerramientasVentas.Dtos.CrearOrdenDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Orden",
+    "RelativePath": "api/ordenes/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HerramientasVentas.Controllers.ReparacionController",
+    "Method": "Actualizar",
+    "RelativePath": "api/ordenes/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "HerramientasVentas.Dtos.ActualizarOrdenDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   }
 ]

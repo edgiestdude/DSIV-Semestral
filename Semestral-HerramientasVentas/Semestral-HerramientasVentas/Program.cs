@@ -2,6 +2,7 @@ using HerramientasVentas.Data;
 using HerramientasVentas.Events;
 using HerramientasVentas.Middleware;
 using HerramientasVentas.Services;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.OpenApi;   // si usas Swashbuckle 6.6.2, cambia a: Microsoft.OpenApi.Models
 
 var builder = WebApplication.CreateBuilder(args);
@@ -50,7 +51,17 @@ app.UseSwaggerUI(c =>
 app.UseCors("Todo");        // CORS
 app.UseDefaultFiles();      // HTML: usa wwwroot/index.html como página de inicio
 app.UseStaticFiles();       // HTML: permite servir archivos de wwwroot
-app.UseStaticFiles(new StaticFileOptions { FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "fronted")), RequestPath = "/reparacion" });
+// Permite acceder al frontend nuevo
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(
+        Path.Combine(app.Environment.ContentRootPath, "fronted")),
+    RequestPath = "/reparacion"
+});
+
+// Endpoints de los controladores
 app.MapControllers();
 
+// Página principal: nuevo sistema de reparaciones
+app.MapGet("/", () => Results.Redirect("/reparacion/html/index.html"));
 app.Run();

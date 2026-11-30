@@ -3,14 +3,22 @@ using HerramientasVentas.Events;
 using HerramientasVentas.Middleware;
 using HerramientasVentas.Services;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;   // si usas Swashbuckle 6.6.2, cambia a: Microsoft.OpenApi.Models
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<IHerramientaRepository, HerramientaRepository>();
+//En memoria
+//builder.Services.AddSingleton<IHerramientaRepository, HerramientaRepository>();
+//builder.Services.AddSingleton<IReparacionRepository, ReparacionRepository>();
+//Con SQl Server
+builder.Services.AddSingleton<IHerramientaRepository, HerramientaSqlRepository>();
+builder.Services.AddSingleton<IReparacionRepository, ReparacionSqlRepository>();
+builder.Services.AddDbContextFactory<HerramientasVentasDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("HerramientasVentasDb")));
+
 builder.Services.AddSingleton<IHerramientaService, HerramientaService>();
 builder.Services.AddSingleton<HerramientaEventosLogger>();
-builder.Services.AddSingleton<IReparacionRepository, ReparacionRepository>();
 builder.Services.AddSingleton<IReparacionService, ReparacionService>();
 builder.Services.AddControllers();
 

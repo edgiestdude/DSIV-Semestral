@@ -7,16 +7,20 @@
       "RelativeMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|solutionrelative:fronted\\html\\sobre-nosotros.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\fronted\\css\\base.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|solutionrelative:fronted\\css\\base.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\fronted\\html\\inventario.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|solutionrelative:fronted\\html\\inventario.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\fronted\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|solutionrelative:fronted\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\fronted\\html\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|solutionrelative:fronted\\html\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\fronted\\html\\inventario.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|solutionrelative:fronted\\html\\inventario.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,8 +30,22 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "base.css",
+              "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\css\\base.css",
+              "RelativeDocumentMoniker": "fronted\\css\\base.css",
+              "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\css\\base.css",
+              "RelativeToolTip": "fronted\\css\\base.css",
+              "ViewState": "AgIAADcAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-01T22:45:44.786Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -36,7 +54,7 @@
               "RelativeDocumentMoniker": "fronted\\html\\sobre-nosotros.html",
               "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\html\\sobre-nosotros.html",
               "RelativeToolTip": "fronted\\html\\sobre-nosotros.html",
-              "ViewState": "AgIAACgAAAAAAAAAAAAYwC8AAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAFIAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-12-01T22:02:36.524Z",
               "EditorCaption": "",
@@ -44,7 +62,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "login.html",
               "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\html\\login.html",
               "RelativeDocumentMoniker": "fronted\\html\\login.html",
@@ -57,7 +75,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "login.js",
               "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\js\\login.js",
               "RelativeDocumentMoniker": "fronted\\js\\login.js",
@@ -66,20 +84,20 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-01T21:51:53.045Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "inventario.html",
               "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\html\\inventario.html",
               "RelativeDocumentMoniker": "fronted\\html\\inventario.html",
               "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\html\\inventario.html",
               "RelativeToolTip": "fronted\\html\\inventario.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-12-01T21:51:46.097Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

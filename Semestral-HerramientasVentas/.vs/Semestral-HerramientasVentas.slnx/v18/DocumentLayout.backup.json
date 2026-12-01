@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\fronted\\html\\sobre-nosotros.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|solutionrelative:fronted\\html\\sobre-nosotros.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|c:\\users\\diego\\onedrive\\documents\\github\\dsiv-semestral\\semestral-herramientasventas\\fronted\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{DED3C52F-B35D-FB46-2EBC-1D4E08597577}|Semestral-HerramientasVentas.csproj|solutionrelative:fronted\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
@@ -22,11 +26,25 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
+              "Title": "sobre-nosotros.html",
+              "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\html\\sobre-nosotros.html",
+              "RelativeDocumentMoniker": "fronted\\html\\sobre-nosotros.html",
+              "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\html\\sobre-nosotros.html",
+              "RelativeToolTip": "fronted\\html\\sobre-nosotros.html",
+              "ViewState": "AgIAACgAAAAAAAAAAAAYwC8AAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-12-01T22:02:36.524Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "login.html",
               "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\html\\login.html",
               "RelativeDocumentMoniker": "fronted\\html\\login.html",
@@ -39,21 +57,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "login.js",
               "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\js\\login.js",
               "RelativeDocumentMoniker": "fronted\\js\\login.js",
               "ToolTip": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\js\\login.js",
               "RelativeToolTip": "fronted\\js\\login.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAUAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-01T21:51:53.045Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "inventario.html",
               "DocumentMoniker": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\fronted\\html\\inventario.html",
               "RelativeDocumentMoniker": "fronted\\html\\inventario.html",

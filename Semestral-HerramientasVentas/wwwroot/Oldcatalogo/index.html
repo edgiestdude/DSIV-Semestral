@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rherramientas - Catálogo de Herramientas</title>
+<!-- Hoja de estilos del catálogo con la identidad visual de Rherramientas. -->
+<link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+<!-- Banner, logo y navegación comunes al resto del frontend. -->
+<header class="site-header">
+  <div class="site-banner">
+    <a class="site-brand" href="/reparacion/html/inicio2.html">
+      <img src="/reparacion/Imagenes.jpg/Logo%20empresa.jpg" alt="Logo de Rherramientas" class="site-logo">
+      <span>Rherramientas</span>
+    </a>
+    <div class="site-tools">
+      <a class="site-social" href="https://www.instagram.com/rherramientaspty?bqrl=MTYxYm0xMWdlNzViaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <button type="button" class="site-logout" onclick="salir()">Salir</button>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a href="/reparacion/html/inicio2.html">Inicio</a>
+    <a href="/reparacion/html/nueva-orden.html">Orden</a>
+    <a href="/reparacion/html/inventario.html">Inventario</a>
+    <a href="/reparacion/html/inventario-completo.html">Completo</a>
+    <a href="/reparacion/html/clientes.html">Clientes</a>
+    <a href="/reparacion/html/historial.html">Historial</a>
+    <a href="/reparacion/html/actualizacion.html">Actualizar Orden</a>
+    <a class="active" href="/Oldcatalogo/index.html">Catálogo</a>
+  </nav>
+</header>
+
+<main class="catalog-main">
+  <!-- Mensajes de éxito y error generados por las operaciones existentes. -->
+  <section class="notice-section" aria-label="Mensajes del catálogo">
+    <div id="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- ===================== CONSULTA / VENTA ===================== -->
+  <section class="catalog-section" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Seleccionar herramienta</h2>
+    <div class="fila">
+      <div>
+        <label for="selHerramienta">Herramienta</label>
+        <select id="selHerramienta"><option value="">-- Seleccione --</option></select>
+      </div>
+      <div>
+        <label for="selMarca">Marca</label>
+        <select id="selMarca" disabled><option value="">-- Seleccione --</option></select>
+      </div>
+    </div>
+
+    <table id="tablaTipos" hidden>
+      <thead><tr><th>Tipo</th><th>Precio</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="resultado" class="resultado" hidden>
+      <div><strong>Herramienta:</strong> <span id="rHerramienta"></span></div>
+      <div><strong>Marca:</strong> <span id="rMarca"></span></div>
+      <div><strong>Tipo:</strong> <span id="rTipo"></span></div>
+      <div><strong>Precio:</strong> <span id="rPrecio" class="precio"></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== MANTENIMIENTO (POST / PUT / DELETE) ===================== -->
+  <section class="catalog-section" aria-labelledby="admin-title">
+    <h2 id="admin-title">Administrar herramientas</h2>
+    <form id="form" novalidate>
+      <input type="hidden" id="fId">
+      <div class="fila">
+        <div><label for="fNombre">Herramienta</label><input id="fNombre" maxlength="50"><small class="err" id="eNombre"></small></div>
+        <div><label for="fMarca">Marca</label><input id="fMarca" maxlength="50"><small class="err" id="eMarca"></small></div>
+        <div><label for="fTipo">Tipo</label><input id="fTipo" maxlength="50"><small class="err" id="eTipo"></small></div>
+        <div><label for="fPrecio">Precio ($)</label><input id="fPrecio" type="number" step="0.01" min="0.01"><small class="err" id="ePrecio"></small></div>
+        <div><label for="fCantidad">Cantidad inicial</label><input id="fCantidad" type="number" min="0" step="1" value="0"><small class="err" id="eCantidad"></small></div>
+      </div>
+      <div class="acciones">
+        <button type="submit" id="btnGuardar">Agregar</button>
+        <button type="button" class="sec" id="btnCancelar" hidden>Cancelar</button>
+      </div>
+    </form>
+
+    <table>
+      <thead><tr><th>Id</th><th>Herramienta</th><th>Marca</th><th>Tipo</th><th>Precio</th><th>Disponible</th><th>Vendidas</th><th>Acciones de inventario</th><th></th></tr></thead>
+      <tbody id="tbodyAdmin"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="site-footer">© Rherramientas · Reparación y servicio de herramientas</footer>
+
+<!-- Función compartida de cierre de sesión; el código del catálogo conserva sus endpoints. -->
+<script src="/reparacion/js/utils.js"></script>
+<script>
+/* Si abres este HTML desde otro origen (ej. archivo local), pon aquí la URL de la API,
+   por ejemplo: "https://localhost:7001/api/herramientas" */
+const API = "/api/herramientas";
+const INVENTARIO_API = "/api/inventario-herramientas";
+
+const $ = id => document.getElementById(id);
+const fmt = n => new Intl.NumberFormat("es-PA", { style:"currency", currency:"USD" }).format(n);
+
+/* ---------- Utilidades para mensajes, API y filas de resultados ---------- */
+// Muestra el resultado de una operación y oculta el aviso después de unos segundos.
+function mostrar(texto, tipo = "ok") {
+  const m = $("msg");
+  m.textContent = texto;
+  m.className = tipo;
+  clearTimeout(mostrar.t);
+  mostrar.t = setTimeout(() => (m.className = ""), 5000);
+}
+
+// Ejecuta la solicitud y conserva el manejo actual de errores y respuestas vacías.
+async function api(url, opciones) {
+  try {
+    const r = await fetch(url, opciones);
+    if (r.status === 204) return null;
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      // Errores de validación de ASP.NET (400) o del middleware ({ error })
+      const msg = data.error
+        || (data.errors ? Object.values(data.errors).flat().join(" ") : null)
+        || `Error ${r.status}`;
+      throw new Error(msg);
+    }
+    return data;
+  } catch (e) {
+    if (e instanceof TypeError) throw new Error("No se pudo conectar con el servidor.");
+    throw e;
+  }
+}
+
+// Crea una celda segura usando texto plano.
+function celda(tr, texto, clase) {
+  const td = document.createElement("td");
+  td.textContent = texto;               // textContent evita inyección de HTML
+  if (clase) td.className = clase;
+  tr.appendChild(td);
+  return td;
+}
+
+/* ---------- EVENTOS: dropdowns en cascada ---------- */
+// Carga los nombres disponibles desde el endpoint de consulta actual.
+async function cargarHerramientas() {
+  const nombres = await api(API + "/nombres");
+  const sel = $("selHerramienta");
+  sel.length = 1;
+  nombres.forEach(n => sel.add(new Option(n, n)));
+}
+
+$("selHerramienta").addEventListener("change", async e => {
+  const selMarca = $("selMarca");
+  selMarca.length = 1;
+  limpiarResultado();
+  $("tablaTipos").hidden = true;
+  if (!e.target.value) { selMarca.disabled = true; return; }
+  try {
+    const marcas = await api(`${API}/marcas?nombre=${encodeURIComponent(e.target.value)}`);
+    marcas.forEach(m => selMarca.add(new Option(m, m)));
+    selMarca.disabled = false;
+  } catch (err) { mostrar(err.message, "error"); }
+});
+
+// Consulta tipos y precios cuando el usuario escoge una marca.
+$("selMarca").addEventListener("change", async e => {
+  limpiarResultado();
+  const tabla = $("tablaTipos");
+  if (!e.target.value) { tabla.hidden = true; return; }
+  try {
+    const lista = await api(`${API}?nombre=${encodeURIComponent($("selHerramienta").value)}&marca=${encodeURIComponent(e.target.value)}`);
+    const tbody = tabla.querySelector("tbody");
+    tbody.replaceChildren();
+    lista.forEach(h => {
+      const tr = document.createElement("tr");
+      tr.className = "clic";
+      celda(tr, h.tipo);
+      celda(tr, fmt(h.precio), "precio");
+      tr.addEventListener("click", () => elegirTipo(tr, h));
+      tbody.appendChild(tr);
+    });
+    tabla.hidden = false;
+  } catch (err) { mostrar(err.message, "error"); }
+});
+
+// Copia la herramienta elegida al resumen de compra.
+function elegirTipo(tr, h) {
+  document.querySelectorAll("#tablaTipos tr.sel").forEach(x => x.classList.remove("sel"));
+  tr.classList.add("sel");
+  $("rHerramienta").textContent = h.nombre;
+  $("rMarca").textContent = h.marca;
+  $("rTipo").textContent = h.tipo;
+  $("rPrecio").textContent = fmt(h.precio);
+  $("resultado").hidden = false;
+}
+
+// Oculta los detalles de la herramienta seleccionada.
+function limpiarResultado() { $("resultado").hidden = true; }
+
+/* ---------- GET: tabla de administración ---------- */
+// Lee y pinta todas las herramientas con sus acciones de administración.
+async function cargarAdmin() {
+  const lista = await api(INVENTARIO_API);
+  const tbody = $("tbodyAdmin");
+  tbody.replaceChildren();
+  lista.forEach(h => {
+    const tr = document.createElement("tr");
+    celda(tr, h.id); celda(tr, h.nombre); celda(tr, h.marca); celda(tr, h.tipo); celda(tr, fmt(h.precio), "precio");
+    celda(tr, h.cantidadDisponible ?? 0); celda(tr, h.cantidadVendida ?? 0);
+    const tdStock = document.createElement("td");
+    const cantidad = document.createElement("input"); cantidad.type = "number"; cantidad.min = "1"; cantidad.step = "1"; cantidad.value = "1"; cantidad.style.width = "65px";
+    const entrada = document.createElement("button"); entrada.type = "button"; entrada.textContent = "Añadir"; entrada.className = "edit";
+    entrada.addEventListener("click", async () => { const n = Number(cantidad.value); if (!Number.isInteger(n) || n <= 0) return mostrar("Indique una cantidad válida.", "error"); try { await api(`${INVENTARIO_API}/${h.id}/entrada`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({cantidad:n})}); mostrar(`Se añadieron ${n} unidades.`); await refrescar(); } catch(err) { mostrar(err.message,"error"); } });
+    const vender = document.createElement("button"); vender.type = "button"; vender.textContent = "Vender"; vender.className = "del";
+    vender.addEventListener("click", async () => { const n = Number(cantidad.value); if (!Number.isInteger(n) || n <= 0) return mostrar("Indique una cantidad válida.", "error"); try { const venta = await api(`${INVENTARIO_API}/${h.id}/venta`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({cantidad:n})}); mostrar(`Venta registrada: ${n} unidad(es), total ${fmt(venta.totalVenta)}.`); await refrescar(); } catch(err) { mostrar(err.message,"error"); } });
+    tdStock.append(cantidad, entrada, vender); tr.appendChild(tdStock);
+    const td = document.createElement("td");
+    const div = document.createElement("div"); div.className = "acciones";
+    const be = document.createElement("button"); be.textContent = "Editar"; be.className = "edit";
+    be.addEventListener("click", () => editar(h));
+    const bd = document.createElement("button"); bd.textContent = "Eliminar"; bd.className = "del";
+    bd.addEventListener("click", () => eliminar(h));
+    div.append(be, bd); td.appendChild(div); tr.appendChild(td);
+    tbody.appendChild(tr);
+  });
+}
+
+/* ---------- Validación en el cliente ---------- */
+// Valida nombre, marca, tipo y precio antes de enviar el formulario.
+function validar() {
+  let ok = true;
+  const reglas = [
+    ["fNombre", "eNombre", v => v.length >= 2 && v.length <= 50, "Debe tener entre 2 y 50 caracteres."],
+    ["fMarca",  "eMarca",  v => v.length >= 2 && v.length <= 50, "Debe tener entre 2 y 50 caracteres."],
+    ["fTipo",   "eTipo",   v => v.length >= 2 && v.length <= 50, "Debe tener entre 2 y 50 caracteres."],
+    ["fPrecio", "ePrecio", v => v !== "" && Number(v) > 0 && Number(v) <= 1000000, "Ingrese un precio mayor que 0."],
+    ["fCantidad", "eCantidad", v => v !== "" && Number.isInteger(Number(v)) && Number(v) >= 0, "Ingrese una cantidad entera igual o mayor que cero."],
+  ];
+  reglas.forEach(([campo, err, test, msg]) => {
+    const valor = $(campo).value.trim();
+    $(err).textContent = test(valor) ? "" : msg;
+    if (!test(valor)) ok = false;
+  });
+  return ok;
+}
+
+/* ---------- POST / PUT ---------- */
+// Decide entre crear o actualizar según exista un identificador de edición.
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!validar()) return;
+  const id = $("fId").value;
+  const cuerpo = {
+    nombre: $("fNombre").value.trim(),
+    marca:  $("fMarca").value.trim(),
+    tipo:   $("fTipo").value.trim(),
+    precio: parseFloat($("fPrecio").value)
+  };
+  const cantidadInicial = Number($("fCantidad").value);
+  try {
+    const guardada = await api(id ? `${API}/${id}` : API, {
+      method: id ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cuerpo)
+    });
+    if (!id && cantidadInicial > 0) await api(`${INVENTARIO_API}/${guardada.id}/entrada`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({cantidad:cantidadInicial})});
+    mostrar(id ? "Herramienta actualizada." : "Herramienta agregada con su cantidad inicial.");
+    cancelarEdicion();
+    await refrescar();
+  } catch (err) { mostrar(err.message, "error"); }
+});
+
+// Carga una herramienta en el formulario para editarla.
+function editar(h) {
+  $("fId").value = h.id;
+  $("fNombre").value = h.nombre; $("fMarca").value = h.marca;
+  $("fTipo").value = h.tipo;     $("fPrecio").value = h.precio; $("fCantidad").value = "0";
+  $("btnGuardar").textContent = "Guardar";
+  $("btnCancelar").hidden = false;
+  window.scrollTo({ top: $("form").offsetTop - 80, behavior: "smooth" });
+}
+
+// Reinicia el formulario y restaura el modo de creación.
+function cancelarEdicion() {
+  $("form").reset();
+  $("fId").value = "";
+  ["eNombre","eMarca","eTipo","ePrecio","eCantidad"].forEach(i => $(i).textContent = "");
+  $("btnGuardar").textContent = "Agregar";
+  $("btnCancelar").hidden = true;
+}
+$("btnCancelar").addEventListener("click", cancelarEdicion);
+
+/* ---------- DELETE ---------- */
+// Solicita confirmación antes de eliminar una herramienta.
+async function eliminar(h) {
+  if (!confirm(`¿Eliminar ${h.nombre} ${h.marca} (${h.tipo})?`)) return;
+  try {
+    await api(`${API}/${h.id}`, { method: "DELETE" });
+    mostrar("Herramienta eliminada.");
+    await refrescar();
+  } catch (err) { mostrar(err.message, "error"); }
+}
+
+/* ---------- Refrescar todo ---------- */
+// Actualiza la lista de consulta y la tabla administrativa.
+async function refrescar() {
+  await Promise.all([cargarHerramientas(), cargarAdmin()]);
+  $("selMarca").length = 1; $("selMarca").disabled = true;
+  $("tablaTipos").hidden = true; limpiarResultado();
+}
+
+refrescar().catch(err => mostrar(err.message, "error"));
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+/*
+    Este script NO elimina una base de datos existente.
+    Si la base ya existe, las tablas existentes no se recrean ni se borran.
+*/
+
+IF DB_ID(N'HerramientasVentasDb') IS NULL
+BEGIN
+    CREATE DATABASE HerramientasVentasDb;
+END;
+GO
+
+USE HerramientasVentasDb;
+GO
+
+/* 1. Herramientas */
+IF OBJECT_ID(N'dbo.Herramientas', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Herramientas
+    (
+        Id     INT IDENTITY(1,1) NOT NULL,
+        Nombre NVARCHAR(50)      NOT NULL,
+        Marca  NVARCHAR(50)      NOT NULL,
+        Tipo   NVARCHAR(50)      NOT NULL,
+        Precio DECIMAL(10,2)     NOT NULL,
+        CONSTRAINT PK_Herramientas PRIMARY KEY (Id),
+        CONSTRAINT UQ_Herramientas_Nombre_Marca_Tipo UNIQUE (Nombre, Marca, Tipo),
+        CONSTRAINT CK_Herramientas_Precio CHECK (Precio > 0)
+    );
+END;
+GO
+
+/* 2. Clientes: Direccion es opcional */
+IF OBJECT_ID(N'dbo.Clientes', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Clientes
+    (
+        Id            INT IDENTITY(1,1) NOT NULL,
+        Nombre        NVARCHAR(100)     NOT NULL,
+        Telefono      NVARCHAR(20)      NOT NULL,
+        Email         NVARCHAR(100)     NOT NULL,
+        Direccion     NVARCHAR(200)     NULL,
+        FechaRegistro DATETIME2         NOT NULL,
+        CONSTRAINT PK_Clientes PRIMARY KEY (Id)
+    );
+END;
+GO
+
+/* Si Clientes ya existía con Direccion NOT NULL, la vuelve opcional. */
+IF OBJECT_ID(N'dbo.Clientes', N'U') IS NOT NULL
+   AND COL_LENGTH(N'dbo.Clientes', N'Direccion') IS NOT NULL
+BEGIN
+    ALTER TABLE dbo.Clientes ALTER COLUMN Direccion NVARCHAR(200) NULL;
+END;
+GO
+
+/* 3. Marcas */
+IF OBJECT_ID(N'dbo.Marcas', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Marcas
+    (
+        Id          INT IDENTITY(1,1) NOT NULL,
+        NombreMarca NVARCHAR(50)      NOT NULL,
+        CONSTRAINT PK_Marcas PRIMARY KEY (Id),
+        CONSTRAINT UQ_Marcas_NombreMarca UNIQUE (NombreMarca)
+    );
+END;
+GO
+
+/* 4. Equipos */
+IF OBJECT_ID(N'dbo.Equipos', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Equipos
+    (
+        Id     INT IDENTITY(1,1) NOT NULL,
+        Marca  NVARCHAR(50)      NOT NULL,
+        Modelo NVARCHAR(100)     NOT NULL,
+        Serie  NVARCHAR(100)     NOT NULL,
+        CONSTRAINT PK_Equipos PRIMARY KEY (Id)
+    );
+END;
+GO
+
+/* 5. Maquinas */
+IF OBJECT_ID(N'dbo.Maquinas', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Maquinas
+    (
+        Id        INT IDENTITY(1,1) NOT NULL,
+        Codigo    NVARCHAR(20)      NOT NULL,
+        Nombre    NVARCHAR(100)     NOT NULL,
+        Marca     NVARCHAR(50)      NOT NULL,
+        Modelo    NVARCHAR(100)     NOT NULL,
+        Estado    NVARCHAR(30)      NOT NULL,
+        PrecioDia DECIMAL(10,2)     NOT NULL,
+        CONSTRAINT PK_Maquinas PRIMARY KEY (Id),
+        CONSTRAINT UQ_Maquinas_Codigo UNIQUE (Codigo),
+        CONSTRAINT CK_Maquinas_PrecioDia CHECK (PrecioDia > 0)
+    );
+END;
+GO
+
+/* 6. Alquileres */
+IF OBJECT_ID(N'dbo.Alquileres', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Alquileres
+    (
+        Id              INT IDENTITY(1,1) NOT NULL,
+        Codigo          NVARCHAR(20)      NOT NULL,
+        Cliente         NVARCHAR(100)     NOT NULL,
+        Maquina         NVARCHAR(150)     NOT NULL,
+        FechaInicio     NVARCHAR(10)      NOT NULL,
+        FechaDevolucion NVARCHAR(10)      NOT NULL,
+        Estado          NVARCHAR(30)      NOT NULL,
+        Total           DECIMAL(10,2)     NOT NULL,
+        CONSTRAINT PK_Alquileres PRIMARY KEY (Id),
+        CONSTRAINT UQ_Alquileres_Codigo UNIQUE (Codigo),
+        CONSTRAINT CK_Alquileres_Total CHECK (Total >= 0)
+    );
+END;
+GO
+

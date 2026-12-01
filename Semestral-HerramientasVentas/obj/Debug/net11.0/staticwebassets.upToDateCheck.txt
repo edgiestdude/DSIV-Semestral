@@ -1,0 +1,4 @@
+wwwroot\Oldcatalogo\catalogo.css
+wwwroot\Oldcatalogo\index.html
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\wwwroot\Oldcatalogo\catalogo.css
+C:\Users\diego\OneDrive\Documents\GitHub\DSIV-Semestral\Semestral-HerramientasVentas\wwwroot\Oldcatalogo\index.html

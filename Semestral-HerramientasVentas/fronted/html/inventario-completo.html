@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista Completa de Inventario — Rherramientas</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/inventario.css">
+</head>
+<body class="page-inventario-completo">
+
+  <!-- Cabecera institucional compartida por todas las páginas. -->
+  <header class="site-header">
+    <div class="site-banner">
+      <a class="site-brand" href="inicio2.html"><img src="../Imagenes.jpg/Logo%20empresa.jpg" alt="Logo de Rherramientas" class="site-logo"><span>Rherramientas</span></a>
+      <div class="site-tools">
+        <a class="site-social" href="https://www.instagram.com/rherramientaspty?bqrl=MTYxYm0xMWdlNzViaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" class="site-logout" onclick="salir()">Salir</button>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="inicio2.html">Inicio</a>
+      <a href="nueva-orden.html">Orden</a>
+      <a href="inventario.html">Inventario</a>
+      <a class="active" href="inventario-completo.html">Completo</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="historial.html">Historial</a>
+      <a href="actualizacion.html">Actualizar Orden</a>
+      <a href="/Oldcatalogo/index.html">Catálogo</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="main">
+      <section class="container">
+        <div class="page-header">
+          <div>
+            <h1>Lista Completa de Inventario</h1>
+            <div class="page-sub">Todas las herramientas registradas con filtros y búsqueda en tiempo real</div>
+          </div>
+        </div>
+
+        <!-- Buscador escrito -->
+        <div class="filter-bar">
+          <label for="buscadorInventario">Buscar (herramienta, marca o tipo):</label>
+          <input type="text" id="buscadorInventario" placeholder="Escriba para filtrar...">
+        </div>
+
+        <!-- Filtros por columna -->
+        <div class="filter-controls">
+          <div class="filter-group">
+            <label>Marca</label>
+            <select id="filtroMarcaCompleto">
+              <option value="">Todas las marcas</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Tipo</label>
+            <select id="filtroTipoCompleto"><option value="">Todos los tipos</option></select>
+          </div>
+          <div class="filter-group">
+            <label>Precio máximo</label>
+            <input type="number" id="filtroStockCompleto" min="0" step="0.01" placeholder="Sin límite">
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-outline" id="btnLimpiarFiltros">Limpiar filtros</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Herramienta</th>
+                  <th>Marca</th>
+                  <th>Tipo</th>
+                  <th>Precio</th>
+                  <th>Disponible</th>
+                  <th>Vendida</th>
+                </tr>
+              </thead>
+              <tbody id="tblInventarioCompleto"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer">© Rherramientas · Reparación y servicio de herramientas</footer>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/inventario-completo.js"></script>
+</body>
+</html>

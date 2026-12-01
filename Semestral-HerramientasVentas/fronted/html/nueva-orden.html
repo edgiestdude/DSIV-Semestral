@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva Orden — Rherramientas</title>
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body class="page-nueva-orden">
+
+  <!-- Cabecera institucional compartida por todas las páginas. -->
+  <header class="site-header">
+    <div class="site-banner">
+      <a class="site-brand" href="inicio2.html"><img src="../Imagenes.jpg/Logo%20empresa.jpg" alt="Logo de Rherramientas" class="site-logo"><span>Rherramientas</span></a>
+      <div class="site-tools">
+        <a class="site-social" href="https://www.instagram.com/rherramientaspty?bqrl=MTYxYm0xMWdlNzViaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" class="site-logout" onclick="salir()">Salir</button>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="inicio2.html">Inicio</a>
+      <a class="active" href="nueva-orden.html">Orden</a>
+      <a href="inventario.html">Inventario</a>
+      <a href="inventario-completo.html">Completo</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="historial.html">Historial</a>
+      <a href="actualizacion.html">Actualizar Orden</a>
+      <a href="/Oldcatalogo/index.html">Catálogo</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="main">
+      <section class="container">
+        <div class="page-header">
+          <div>
+            <h1>Nueva Orden de Reparación</h1>
+            <div class="page-sub">Registro de ingreso de equipo al taller</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="chip"></span>Formulario de Recepción</div>
+          </div>
+          <form id="formNuevaOrden" >
+            <div class="form-grid">
+<div class="form-group">
+                <label for="nuevaCliente">Cliente <span style="color:var(--danger)">*</span></label>
+                <select id="nuevaCliente" required><option value="">Seleccione un cliente registrado</option></select>
+                <span class="error-msg" id="err-nuevaCliente"></span>
+              </div>
+              <div class="form-group">
+                <label for="nuevaMarca">Marca <span style="color:var(--danger)">*</span></label>
+                <input type="text" id="nuevaMarca" list="marcasFrecuentes" maxlength="50" required autocomplete="off" placeholder="Escriba la marca">
+                <datalist id="marcasFrecuentes"></datalist>
+                <span class="error-msg" id="err-nuevaMarca"></span>
+              </div>
+              <div class="form-group">
+                <label for="nuevaModelo">Herramienta / Modelo <span style="color:var(--danger)">*</span></label>
+                <input type="text" id="nuevaModelo" list="herramientasFrecuentes" maxlength="100" required autocomplete="off" placeholder="Escriba la herramienta o modelo">
+                <datalist id="herramientasFrecuentes"></datalist>
+                <span class="error-msg" id="err-nuevaModelo"></span>
+              </div>
+              <div class="form-group">
+                <label>Serie</label>
+                <input type="text" id="nuevaSerie" maxlength="100" placeholder="Opcional">
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Tipo de Herramienta</label>
+                <select id="nuevaTipo" required>
+                  <option value="">Seleccione tipo de herramienta</option>
+                  <option value="Taladro">Taladro</option>
+                  <option value="Rotomartillo">Rotomartillo</option>
+                  <option value="Sierra">Sierra</option>
+                  <option value="Pulidora">Pulidora</option>
+                  <option value="Esmeril">Esmeril</option>
+                  <option value="Llave de impacto">Llave de impacto</option>
+                  <option value="Compresor">Compresor</option>
+                  <option value="Generador">Generador</option>
+                  <option value="Soldadora">Soldadora</option>
+                  <option value="Otro">Otro</option>
+                </select>
+                <span class="error-msg" id="err-nuevaTipo"></span>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Estado de Recepción</label>
+                <select id="nuevaEstadoRecepcion" required>
+                  <option value="">Seleccione estado</option>
+                  <option value="Por revisar">Por revisar</option>
+                  <option value="Con daños visibles">Con daños visibles</option>
+                  <option value="Sin encendido">Sin encendido</option>
+                  <option value="Desarmado parcial">Desarmado parcial</option>
+                  <option value="Completo">Completo</option>
+                </select>
+                <span class="error-msg" id="err-nuevaEstadoRecepcion"></span>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Fallas Reportadas por el Cliente <span style="color:var(--danger)">*</span></label>
+                <textarea id="nuevaFallas" maxlength="2000" required rows="3" placeholder="Describa lo que reporta el cliente..."></textarea>
+                <span class="error-msg" id="err-nuevaFallas"></span>
+              </div>
+
+            </div>
+            <div class="form-group"><label>Notas de recepción</label><textarea id="nuevaNotasRecepcion" maxlength="2000"></textarea></div>
+            <div style="margin-top:1rem;display:flex;gap:.5rem;justify-content:flex-end">
+              <button type="button" class="btn btn-outline" onclick="location.href='inventario.html'">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Guardar Orden</button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <footer class="site-footer">© Rherramientas · Reparación y servicio de herramientas</footer>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/nueva-orden.js"></script>
+</body>
+</html>

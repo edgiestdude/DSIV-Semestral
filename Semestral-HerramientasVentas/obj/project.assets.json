@@ -1370,11 +1370,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\diego\\OneDrive\\Desktop\\ds4 y 5\\New folder\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj",
+      "projectUniqueName": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj",
       "projectName": "Semestral-HerramientasVentas",
-      "projectPath": "C:\\Users\\diego\\OneDrive\\Desktop\\ds4 y 5\\New folder\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj",
+      "projectPath": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\Semestral-HerramientasVentas.csproj",
       "packagesPath": "C:\\Users\\diego\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\diego\\OneDrive\\Desktop\\ds4 y 5\\New folder\\Semestral-HerramientasVentas\\obj\\",
+      "outputPath": "C:\\Users\\diego\\OneDrive\\Documents\\GitHub\\DSIV-Semestral\\Semestral-HerramientasVentas\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

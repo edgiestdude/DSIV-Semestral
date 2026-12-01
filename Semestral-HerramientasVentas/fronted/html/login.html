@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreso — Rherramientas</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <!-- Cabecera institucional compartida por todas las páginas. -->
+  <header class="site-header">
+    <div class="site-banner">
+      <a class="site-brand" href="Paginadeinicio.html">
+        <img src="../Imagenes.jpg/Logo%20empresa.jpg" alt="Logo de Rherramientas" class="site-logo">
+        <span>Rherramientas</span>
+      </a>
+      <div class="site-tools">
+        <a class="site-social" href="https://www.instagram.com/rherramientaspty?bqrl=MTYxYm0xMWdlNzViaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" class="site-logout" onclick="salir()">Salir</button>
+      </div>
+    </div>
+  </header>
+  <section class="login-page">
+    <div class="login-card">
+      <h2>Hola, Anyeline Arauz</h2>
+      <form id="formLogin" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Correo</label>
+          <input type="email" id="loginEmail" required value="anyelinearauz@gmail.com" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-login">Entrar</button>
+        <p id="loginMessage" class="login-message" role="status" aria-live="polite"></p>
+      </form>
+      <div class="hint">Ingresa tu correo y contraseña.</div>
+    </div>
+  </section>
+  <footer class="site-footer">© Rherramientas · Reparación y servicio de herramientas</footer>
+  <script src="../js/utils.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

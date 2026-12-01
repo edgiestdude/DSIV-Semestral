@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial — Rherramientas</title>
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body class="page-historial">
+
+  <!-- Cabecera institucional compartida por todas las páginas. -->
+  <header class="site-header">
+    <div class="site-banner">
+      <a class="site-brand" href="inicio2.html"><img src="../Imagenes.jpg/Logo%20empresa.jpg" alt="Logo de Rherramientas" class="site-logo"><span>Rherramientas</span></a>
+      <div class="site-tools">
+        <a class="site-social" href="https://www.instagram.com/rherramientaspty?bqrl=MTYxYm0xMWdlNzViaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" class="site-logout" onclick="salir()">Salir</button>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="inicio2.html">Inicio</a>
+      <a href="nueva-orden.html">Orden</a>
+      <a href="inventario.html">Inventario</a>
+      <a href="inventario-completo.html">Completo</a>
+      <a href="clientes.html">Clientes</a>
+      <a class="active" href="historial.html">Historial</a>
+      <a href="actualizacion.html">Actualizar Orden</a>
+      <a href="/Oldcatalogo/index.html">Catálogo</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="main">
+      <section class="container">
+        <div class="page-header">
+          <div>
+            <h1>Historial General</h1>
+            <div class="page-sub">Registro completo de altas y actualizaciones del sistema</div>
+          </div>
+        </div>
+
+        <!-- Buscador historial -->
+        <div class="filter-bar">
+          <label for="buscadorHistorial">Buscar (tipo, referencia o descripción):</label>
+          <input type="text" id="buscadorHistorial" placeholder="Escriba para filtrar...">
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="chip"></span>Actividad registrada</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Referencia</th>
+                  <th>Descripción</th>
+                  <th>Responsable</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="tblHistorial"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer">© Rherramientas · Reparación y servicio de herramientas</footer>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/historial.js"></script>
+</body>
+</html>

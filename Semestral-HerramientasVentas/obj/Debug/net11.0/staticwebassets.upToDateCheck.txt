@@ -1,0 +1,4 @@
+wwwroot\Oldcatalogo\catalogo.css
+wwwroot\Oldcatalogo\index.html
+C:\Users\diego\OneDrive\Desktop\ds4 y 5\New folder\Semestral-HerramientasVentas\wwwroot\Oldcatalogo\catalogo.css
+C:\Users\diego\OneDrive\Desktop\ds4 y 5\New folder\Semestral-HerramientasVentas\wwwroot\Oldcatalogo\index.html

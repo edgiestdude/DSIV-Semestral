@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario — Rherramientas</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/inventario.css">
+</head>
+<body class="page-inventario">
+
+  <!-- Cabecera institucional compartida por todas las páginas. -->
+  <header class="site-header">
+    <div class="site-banner">
+      <a class="site-brand" href="inicio2.html"><img src="../Imagenes.jpg/Logo%20empresa.jpg" alt="Logo de Rherramientas" class="site-logo"><span>Rherramientas</span></a>
+      <div class="site-tools">
+        <a class="site-social" href="https://www.instagram.com/rherramientaspty?bqrl=MTYxYm0xMWdlNzViaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" class="site-logout" onclick="salir()">Salir</button>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="inicio2.html">Inicio</a>
+      <a href="nueva-orden.html">Orden</a>
+      <a class="active" href="inventario.html">Inventario</a>
+      <a href="inventario-completo.html">Completo</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="historial.html">Historial</a>
+      <a href="actualizacion.html">Actualizar Orden</a>
+      <a href="/Oldcatalogo/index.html">Catálogo</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="main">
+      <section class="container">
+        <div class="page-header">
+          <div>
+            <h1>Inventario y Órdenes de Trabajo</h1>
+            <div class="page-sub">Clientes, máquinas, alquileres y órdenes</div>
+          </div>
+        </div>
+
+        <div class="card"><div class="card-header">Órdenes de trabajo</div><div class="table-wrap"><table><thead><tr><th>Orden</th><th>Cliente</th><th>Estado</th><th>Total</th><th>Acción</th></tr></thead><tbody id="tblOrdenes"></tbody></table></div></div>
+        <!-- Herramientas registradas en el catálogo SQL Server -->
+        <div class="card">
+          <div class="card-header"><div class="card-title"><span class="chip"></span>Herramientas registradas</div></div>
+          <div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Marca</th><th>Tipo</th><th>Precio</th></tr></thead><tbody id="tblHerramientas"></tbody></table></div>
+        </div>
+
+        <!-- TABLA 2: Clientes -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="chip"></span>Clientes</div>
+          </div>
+          <div class="filter-bar">
+            <label for="filtroCliente">Filtrar clientes:</label>
+            <input type="search" id="filtroCliente" placeholder="Nombre, teléfono o email">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Teléfono</th>
+                  <th>Email</th>
+                  <th>Dirección</th>
+                  <th>Fecha Registro</th>
+                </tr>
+              </thead>
+              <tbody id="tblClientesInventario"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABLA 3: Máquinas -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="chip"></span>Máquinas</div>
+          </div>
+          <div class="filter-bar">
+            <label for="filtroMaquina">Filtrar máquinas:</label>
+            <input type="search" id="filtroMaquina" placeholder="Nombre, marca o modelo">
+            <label for="filtroEstadoMaquina">Estado:</label>
+            <select id="filtroEstadoMaquina">
+              <option value="">Todos</option>
+              <option value="Disponible">Disponible</option>
+              <option value="Alquilada">Alquilada</option>
+              <option value="En mantenimiento">En mantenimiento</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Nombre</th>
+                  <th>Marca</th>
+                  <th>Modelo</th>
+                  <th>Estado</th>
+                  <th>Precio por día</th>
+                </tr>
+              </thead>
+              <tbody id="tblMaquinas"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABLA 4: Alquileres -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="chip"></span>Alquileres</div>
+          </div>
+          <div class="filter-bar">
+            <label for="filtroAlquiler">Filtrar alquileres:</label>
+            <input type="search" id="filtroAlquiler" placeholder="Cliente, máquina o código">
+            <label for="filtroEstadoAlquiler">Estado:</label>
+            <select id="filtroEstadoAlquiler">
+              <option value="">Todos</option>
+              <option value="Activo">Activo</option>
+              <option value="Devuelto">Devuelto</option>
+              <option value="Vencido">Vencido</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Cliente</th>
+                  <th>Máquina</th>
+                  <th>Fecha inicio</th>
+                  <th>Fecha devolución</th>
+                  <th>Estado</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="tblAlquileres"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer">© Rherramientas · Reparación y servicio de herramientas</footer>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/inventario.js"></script>
+</body>
+</html>

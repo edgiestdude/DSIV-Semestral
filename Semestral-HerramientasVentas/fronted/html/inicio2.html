@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel principal — Rherramientas</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/inicio.css">
+</head>
+<body class="page-dashboard">
+  <!-- Cabecera para recorrer todos los módulos del sistema. -->
+  <header class="site-header">
+    <div class="site-banner">
+      <a class="site-brand" href="inicio2.html">
+        <img src="../Imagenes.jpg/Logo%20empresa.jpg" alt="Logo de Rherramientas" class="site-logo">
+        <span>Rherramientas</span>
+      </a>
+      <div class="site-tools">
+        <a class="site-social" href="https://www.instagram.com/rherramientaspty?bqrl=MTYxYm0xMWdlNzViaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" class="site-logout" onclick="salir()">Salir</button>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="active" href="inicio2.html">Inicio</a>
+      <a href="nueva-orden.html">Orden</a>
+      <a href="inventario.html">Inventario</a>
+      <a href="inventario-completo.html">Completo</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="historial.html">Historial</a>
+      <a href="actualizacion.html">Actualizar Orden</a>
+      <a href="/Oldcatalogo/index.html">Catálogo</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="main">
+      <section class="container">
+        <div class="page-header">
+          <div>
+            <h1>Panel principal</h1>
+          </div>
+        </div>
+
+        <!-- Indicadores y consultas de inicio de sesión. -->
+        <section class="private-dashboard" id="dashboard" hidden aria-labelledby="dashboardTitle">
+          <h2 id="dashboardTitle">Resumen del taller</h2>
+         
+          <div class="kpi-grid" id="kpiGrid">
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <div class="label">Órdenes Activas</div>
+                <div class="value" id="kpi-activas">0</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <div class="label">Listas para Entregar</div>
+                <div class="value" id="kpi-listas">0</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <div class="label">Ingresos del Mes</div>
+                <div class="value" id="kpi-ingresos">$0</div>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-grid" id="kpiInventarioGrid">
+            <div class="kpi-card"><div class="kpi-info"><div class="label">Unidades disponibles</div><div class="value" id="kpi-stock">0</div></div></div>
+            <div class="kpi-card"><div class="kpi-info"><div class="label">Unidades vendidas</div><div class="value" id="kpi-vendidas">0</div></div></div>
+            <div class="kpi-card"><div class="kpi-info"><div class="label">Ventas de herramientas</div><div class="value" id="kpi-ventas-herramientas">$0</div></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span class="chip"></span>Órdenes recientes</div>
+              <div class="actions">
+                <a href="inventario.html" class="btn btn-sm btn-outline">Órdenes</a>
+                <a href="actualizacion.html" class="btn btn-sm btn-primary">Actualizar Orden</a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Orden</th><th>Cliente</th><th>Equipo</th><th>Total</th><th>Fecha</th><th>Acción</th></tr>
+                </thead>
+                <tbody id="tblDashboard"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer class="site-footer">© Rherramientas · Reparación y servicio de herramientas</footer>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio — Rherramientas</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/inicio.css">
+</head>
+<body class="page-inicio">
+
+  <!-- Cabecera institucional compartida por todas las páginas. -->
+  <header class="site-header">
+    <div class="site-banner">
+      <a class="site-brand" href="Paginadeinicio.html">
+        <img src="../Imagenes.jpg/Logo%20empresa.jpg" alt="Logo de Rherramientas" class="site-logo">
+        <span>Rherramientas</span>
+      </a>
+      <div class="site-tools">
+        <a class="site-social" href="https://www.instagram.com/rherramientaspty?bqrl=MTYxYm0xMWdlNzViaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" class="site-logout" onclick="salir()">Salir</button>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="active" href="Paginadeinicio.html">Inicio</a>
+      <a href="sobre-nosotros.html">Nosotros</a>
+    
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="main">
+      <section class="container home-container">
+        <div id="publicHome">
+        <!-- Presentación pública para clientes antes de iniciar sesión. -->
+        <section class="home-hero" aria-labelledby="heroTitle">
+          <div class="home-hero-copy">
+            <p class="home-eyebrow">Servicio técnico · Reparación · Mantenimiento</p>
+            <h1 id="heroTitle">Tus herramientas, listas para volver al trabajo.</h1>
+            <p class="home-hero-description">En Rherramientas te ayudamos a cuidar tus equipos con atención clara, diagnóstico y seguimiento de cada orden.</p>
+            <div class="home-hero-actions">
+              <a class="btn btn-primary" href="login.html">Iniciar sesión</a>
+              <a class="btn btn-outline" href="#nosotros">Conócenos</a>
+            </div>
+          </div>
+        
+        </section>
+
+        <!-- Información breve de la organización y sus servicios. -->
+        <section class="home-section home-about" id="nosotros" aria-labelledby="aboutTitle">
+          <div class="home-section-heading">
+            <p class="home-eyebrow">Sobre Rherramientas</p>
+            <h2 id="aboutTitle">Un equipo enfocado en mantenerte trabajando</h2>
+          </div>
+          <p class="home-about-copy">Acompañamos a nuestros clientes durante el proceso de reparación: desde la recepción del equipo hasta la actualización de su orden y la entrega.</p>
+          <div class="service-grid">
+            <article class="service-card">
+              <span class="service-number">01</span>
+              <h3>Diagnóstico</h3>
+              <p>Revisamos el equipo y registramos el trabajo que requiere.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-number">02</span>
+              <h3>Reparación</h3>
+              <p>Damos seguimiento al estado de cada orden de servicio.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-number">03</span>
+              <h3>Atención clara</h3>
+              <p>Consulta la información de tu equipo y el avance del servicio.</p>
+            </article>
+          </div>
+          <a class="text-link" href="sobre-nosotros.html">Conocer al equipo <span aria-hidden="true">→</span></a>
+        </section>
+
+        <!-- Noticias de fabricantes con enlaces a las fuentes originales. -->
+        <section class="home-section" id="noticias" aria-labelledby="newsTitle">
+          <div class="home-section-heading">
+            <p class="home-eyebrow">Consejos de mantenimiento</p>
+            <h2 id="newsTitle">Noticias e información útil</h2>
+            <p>Guías oficiales para cuidar y reparar herramientas eléctricas.</p>
+          </div>
+          <div class="news-grid" id="newsGrid"></div>
+        </section>
+
+        <!-- Videos de reparación en una sección independiente. -->
+        <section class="home-section video-section" id="videos" aria-labelledby="videosTitle">
+          <div class="video-copy">
+            <p class="home-eyebrow">Aprende con videos</p>
+            <h2 id="videosTitle">Ideas prácticas para reparar tus herramientas</h2>
+            <p>Explora contenido audiovisual sobre reparación y mantenimiento de herramientas eléctricas.</p>
+            <a class="text-link" href="https://www.youtube.com/watch?v=8hedjOiMe9s" target="_blank" rel="noopener noreferrer">Ver video en YouTube <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="video-player">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/8hedjOiMe9s"
+              title="Video de reparación de herramientas DEWALT"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        </section>
+
+        </div>
+
+       
+      <footer class="site-footer">© Rherramientas · Reparación y servicio de herramientas</footer>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/inicio.js"></script>
+</body>
+</html>

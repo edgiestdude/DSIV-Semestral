@@ -27,7 +27,7 @@ function initLogin() {
             localStorage.setItem('rh_sesion', 'activa');
             location.href = 'inicio2.html';
         } else {
-            message.textContent = 'Contraseña incorrecta.';
+            message.textContent = 'Contraseña o correo incorrecto.';
         }
     });
 }

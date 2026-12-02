@@ -68,11 +68,38 @@ namespace HerramientasVentas.Data
         public bool Eliminar(int id)
         {
             using var db = _factory.CreateDbContext();
-            var exist = db.Herramientas.FirstOrDefault(x => x.Id == id);
-            if(exist is null) return false;
-            db.Herramientas.Remove(exist);
-            db.SaveChanges(); // ejecuta el DELETE
-            return true;
+            using var transaction = db.Database.BeginTransaction();
+
+            try
+            {
+                var herramienta = db.Herramientas
+                    .FirstOrDefault(x => x.Id == id);
+
+                if (herramienta == null)
+                    return false;
+
+                // 1. Eliminar los registros de inventario asociados.
+                var inventarios = db.InventarioHerramientas
+                    .Where(i => i.IdHerramienta == id)
+                    .ToList();
+
+                db.InventarioHerramientas.RemoveRange(inventarios);
+                db.SaveChanges();
+
+                // 2. Eliminar definitivamente la herramienta.
+                db.Herramientas.Remove(herramienta);
+                db.SaveChanges();
+
+                // 3. Confirmar los cambios.
+                transaction.Commit();
+
+                return true;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
         }
     }
 }

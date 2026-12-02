@@ -5,16 +5,52 @@
 
 /* Controles de búsqueda y filtros de las tablas de consulta. */
 .filter-bar{
-  display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center;
+  display:flex;
+  gap:.75rem;
+  margin-bottom:1rem;
+  flex-wrap:wrap;
+  align-items:center;
 }
-.filter-bar label{font-size:.85rem;color:var(--muted);white-space:nowrap;}
+
+.filter-bar label{
+  font-size:.85rem;
+  color:var(--muted);
+  white-space:nowrap;
+}
 
 /* Filtros adicionales del inventario completo. */
-.filter-controls{display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:flex-start;}
-.filter-controls .filter-group{display:flex;flex-direction:column;gap:.4rem;min-width:160px;}
-.filter-actions{display:flex;gap:.5rem;margin-top:.25rem;}
-.btn-clear{
-  background:transparent;color:var(--muted);border:1px solid var(--border);
-  padding:.6rem 1rem;border-radius:6px;cursor:pointer;font-size:.9rem;
+.filter-controls{
+  display:flex;
+  gap:1rem;
+  margin-bottom:1.5rem;
+  flex-wrap:wrap;
+  align-items:flex-start;
 }
-.btn-clear:hover{border-color:var(--accent);color:var(--accent);}
+
+.filter-controls .filter-group{
+  display:flex;
+  flex-direction:column;
+  gap:.4rem;
+  min-width:160px;
+}
+
+.filter-actions{
+  display:flex;
+  gap:.5rem;
+  margin-top:.25rem;
+}
+
+.btn-clear{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:.6rem 1rem;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:.9rem;
+}
+
+.btn-clear:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}

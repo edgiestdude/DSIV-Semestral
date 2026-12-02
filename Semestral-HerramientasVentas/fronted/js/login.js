@@ -25,7 +25,7 @@ function initLogin() {
 
         if (password === LOGIN_PASSWORD) {
             localStorage.setItem('rh_sesion', 'activa');
-            location.href = 'inicio2.html';
+            location.href = 'PaginaSesion.html';
         } else {
             message.textContent = 'Contraseña o correo incorrecto.';
         }

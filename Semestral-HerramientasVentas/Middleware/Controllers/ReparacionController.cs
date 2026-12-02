@@ -39,7 +39,11 @@ public class ReparacionController : ControllerBase
             existencias.TryGetValue(h.Id, out var stock);
             return new
             {
-                h.Id, h.Nombre, h.Marca, h.Tipo, h.Precio,
+                h.Id,
+                h.Nombre,
+                h.Marca,
+                h.Tipo,
+                h.Precio,
                 cantidadDisponible = stock?.CantidadDisponible ?? 0,
                 cantidadVendida = stock?.CantidadVendida ?? 0,
                 totalVendido = stock?.TotalVendido ?? 0m
@@ -213,14 +217,17 @@ public class ReparacionController : ControllerBase
 public class CrearClienteDto
 {
     [Required, StringLength(100)]
+    [RegularExpression(@"^\s*\p{L}[\p{L}\s'.\-]+$", ErrorMessage = "El nombre solo puede contener letras y espacios (sin números) y debe tener al menos 2 caracteres.")]
     public string Nombre { get; set; } = string.Empty;
     [Required, StringLength(20)]
+    // Más de 7 dígitos en total; solo se permiten números, espacios, +, guiones y paréntesis.
+    [RegularExpression(@"^\s*\+?(?=(?:\D*\d){8,})[\d\s\-()]+$", ErrorMessage = "El teléfono debe tener más de 7 dígitos y solo puede contener números, espacios, +, guiones y paréntesis.")]
     public string Telefono { get; set; } = string.Empty;
     [Required, EmailAddress, StringLength(100)]
     public string Email { get; set; } = string.Empty;
     [StringLength(200)]
     public string? Direccion { get; set; }
 }
-public class CrearMarcaDto { public string NombreMarca { get; set; } = string.Empty; }
+public class CrearMarcaDto { [StringLength(50, ErrorMessage = "La marca no puede superar los 50 caracteres.")] public string NombreMarca { get; set; } = string.Empty; }
 
 public class CantidadHerramientaDto { [Range(1, 1000000)] public int Cantidad { get; set; } }

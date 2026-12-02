@@ -3,7 +3,7 @@
    Archivo: login.css
    ============================================================ */
 
-/* Centra el formulario debajo de la cabecera común. */
+/* Centra el formulario debajo de la cabecera común */
 .login-page{
   display:flex;
   align-items:center;
@@ -14,7 +14,7 @@
   padding:1.5rem;
 }
 
-/* Tarjeta que contiene las credenciales de acceso. */
+/* Tarjeta que contiene las credenciales de acceso */
 .login-card{
   background:var(--surface);
   border:1px solid var(--border);
@@ -25,7 +25,7 @@
   box-shadow:var(--shadow);
 }
 
-/* Título del formulario con la misma tipografía general del sitio. */
+/* Título del formulario con la misma tipografía general del sitio */
 .login-card h2{
   margin-bottom:1.5rem;
   font-size:1.25rem;
@@ -33,7 +33,7 @@
   text-align:center;
 }
 
-/* Campos del login usan una fuente y un color distintos al texto general. */
+/* Campos del login usan una fuente y un color distintos al texto general */
 .login-card .form-group{
   margin-bottom:1rem;
 }
@@ -55,14 +55,14 @@
   font-size:.95rem;
 }
 
-/* Realce del campo activo para mejorar la navegación con teclado. */
+/* Realce del campo activo para mejorar la navegación con teclado */
 .login-card input:focus{
   outline:none;
   border-color:var(--accent);
   box-shadow:0 0 0 3px rgba(255,174,31,.15);
 }
 
-/* Acción principal y texto de ayuda del formulario. */
+/* Acción principal y texto de ayuda del formulario */
 .login-card .btn-login{
   width:100%;
   padding:.8rem;
@@ -87,7 +87,7 @@
   text-align:center;
 }
 
-/* Mensajes de validación visibles sin interrumpir el formulario. */
+/* Mensajes de validación visibles sin interrumpir el formulario */
 .login-message{
   min-height:1.2em;
   margin-top:.75rem;
@@ -96,3 +96,52 @@
   font-size:.85rem;
 }
 .login-card input::placeholder{color:var(--muted);opacity:1;}
+
+/* Campo de contraseña con botón para verla */
+.password-field{
+  position:relative;
+}
+
+.login-card .password-field input{
+  padding-right:2.75rem;
+}
+
+.toggle-password{
+  position:absolute;
+  top:0;right:0;
+  width:2.75rem;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:none;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+}
+
+.toggle-password:hover,.toggle-password:focus-visible{
+  color:var(--accent);
+  outline:none;
+}
+.toggle-password svg{
+  width:20px;
+  height:20px;
+}
+
+.toggle-password .icon-eye-off{
+  display:none;
+}
+
+.toggle-password.visible .icon-eye{
+  display:none;
+}
+
+.toggle-password.visible .icon-eye-off{
+  display:block;
+}
+
+/* Evita que Edge muestre su propio ojo duplicado */
+input[type="password"]::-ms-reveal{
+  display:none;
+}
